@@ -97,7 +97,8 @@ function spawn(t){
 function next(){bag();const t=S.q.shift();bag();S.used=false;spawn(t);side()}
 function fresh(){S={g:empty(),q:[],hold:-1,used:false,score:0,rings:0,lv:1,ch:0,combo:-1,over:false,m:null};off.fill(0);parts=[];next();hud();theme()}
 const live=()=>run&&!S.over;
-function shift(d){if(!live()||!free(S.m,S.x+d,S.y))return false;S.x+=d;slack();beep(300,.03,'triangle',.05);return true}
+// d – куда едет башня на экране: -1 влево, 1 вправо; фигура смещается по башне в обратную сторону
+function shift(d){d=-d;if(!live()||!free(S.m,S.x+d,S.y))return false;S.x+=d;slack();beep(300,.03,'triangle',.05);return true}
 function slack(){if(lockT&&S.res++<14)lockT=0}
 function turn(){
   if(!live())return;const m=S.m[0].map((_,j)=>S.m.map(r=>r[j]).reverse());
